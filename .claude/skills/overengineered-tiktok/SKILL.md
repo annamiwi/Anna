@@ -22,7 +22,8 @@ The style is similar on purpose; the identity is ours:
   **Signature move:** on the catchphrase the goggles snap down (bounce ease) and show giant cartoon
   lens-eyes. Use `giz.setGoggles(1)` while he builds, `0` when he relaxes or fails.
 * Catchphrase: **"Let's over-engineer that."** (theirs is "Let's fix that." – never use it).
-* Narrator: dry, deadpan **female** British voice (ElevenLabs, `config/brand.json`).
+* Narrator: smooth, fluent, deadpan **male** British voice – ElevenLabs "George" (`JBFqnCBsd6RMkjVDRZzb`,
+  `config/brand.json`). The user switched from the female voice; keep George for every episode.
 * End card: our brand title "OVER-ENGINEERED" + question pill + follow pill. Never a Roblox/tycoon
   search-bar card, never "CODE: FIXIT".
 * Own topics only – never redo the references' topics (darkness at 4 pm, stone in shoe, wet hands
@@ -45,7 +46,12 @@ The style is similar on purpose; the identity is ours:
    `episode.js` (script, sfx cues, sets, shots); `episodes/phone-face/` is the template for a night
    bedroom episode (warm lamp + moonlight, `phoneInHands`, attaching the character to a moving bed). Re-use props/characters; build new props from
    primitives in the same rounded toy style. One shot key per 1–3 script lines (avg shot ≈ 2.2 s).
-3. **Shot design** – per loop rotate framing: close-up of the fix (DOF) → medium payoff → wide/aerial
+3. **Shot design** – pacing is automatic: `buildTimeline` splits every shot longer than ~1.35 s at word
+   starts into sub-cuts and the director gives each piece another angle (outdoors: punch-in / ±20° side
+   switch; rooms – presets `indoor`/`night` or `interior: true` – only punch-in / low / high so the
+   camera never crosses a wall). Opt a shot out with `noSubcuts: true` (screen close-ups, end card) or
+   supply `angle(c, cam)` for a custom alternate. Still design 1 shot key per 1–2 lines.
+   Per loop rotate framing: close-up of the fix (DOF) → medium payoff → wide/aerial
    fail or reveal. Every shot moves (push-in, dolly, orbit 10–35°, crane); hard cuts only; shake only on
    impacts; motion blur (`blur: 2`) only on fast action. Objects enter with `A.pop` synced to the
    spoken noun via `c.at(id, wordIndex)`. Failures = physical comedy (falls, face-plants with dust
@@ -88,7 +94,8 @@ final; tell the user the voice key needs fixing.
 - [ ] Hook problem visible in the very first frame; first subtitle at t < 0.2 s
 - [ ] Goggle snap on the catchphrase; Gizmo's look unchanged (brand consistency)
 - [ ] Each loop escalates in scale; last build is absurd at street/city scale; twist lands in one line
-- [ ] Every shot has camera movement; avg shot 2–2.7 s; no static holds > 1 s
+- [ ] **Short attention span (user rule): a new picture at least every ~1.3 s** (avg cut ≈ 1.2–1.4 s);
+      every shot has camera movement; no static holds > 1 s
 - [ ] Every appearing object pops with overshoot + SFX; impacts have dust/shake + thud/crash
 - [ ] Subtitles 1–5 words, white heavy sans with outline, centred at 75 % height, gone during pauses
 - [ ] Soft shadows everywhere, nothing floating, no clipping through walls; bloom only for lights
