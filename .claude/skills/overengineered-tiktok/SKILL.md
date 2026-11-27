@@ -1,6 +1,6 @@
 ---
 name: overengineered-tiktok
-description: Produce a complete English 9:16 TikTok video (≈60 s, 1080x1920, voice-over, subtitles, SFX, end card) in the "absurdly over-engineered fix for an everyday problem" niche, starring the channel's recurring 3D character Gizmo, rendered fully in code (three.js + headless Chromium + ffmpeg + ElevenLabs). Use whenever the user asks for a new video / episode / TikTok / script for their channel, wants to tweak an existing episode, or asks about the video style, character, structure or rendering pipeline.
+description: Produce a complete English 9:16 TikTok video (≈60 s, 1080x1920, voice-over, subtitles, SFX, end card) in the "absurdly over-engineered fix for an everyday problem" niche, starring the channel's recurring 3D character Gizmo, rendered fully in code (three.js scene engine + ElevenLabs voice, assembled and rendered with the HyperFrames plugin). Use whenever the user asks for a new video / episode / TikTok / script for their channel, wants to tweak an existing episode, or asks about the video style, character, structure or rendering pipeline.
 ---
 
 # Over-Engineered TikTok videos
@@ -43,19 +43,30 @@ The style is similar on purpose; the identity is ours:
    impacts; motion blur (`blur: 2`) only on fast action. Objects enter with `A.pop` synced to the
    spoken noun via `c.at(id, wordIndex)`. Failures = physical comedy (falls, face-plants with dust
    `P.puff`, collapses, sparks).
-4. **Check stills**: `cd engine && node render.mjs episodes/<slug> --stills --fast` then Read
-   `engine/out/<slug>/stills/sheet_*.jpg`. Fix framing until the character is fully readable, nothing is
-   occluded by walls/ceiling, subtitles (y≈1440) don't cover the key action, every second has a change.
-5. **Render**: `node render.mjs episodes/<slug>` (run in background; ~20–40 min for 60 s).
-   Check a few frames of the mp4 (`ffmpeg -ss … -frames:v 1`) and the loudness (-14 LUFS).
-6. Deliver `engine/out/<slug>.mp4` (send it to the user) + caption suggestion with hashtags
+4. **Check stills** (fast, engine-only): `cd engine && node render.mjs episodes/<slug> --stills --fast`
+   then Read `engine/out/<slug>/stills/sheet_*.jpg`. Fix framing until the character is fully readable,
+   nothing is occluded by walls/ceiling, subtitles (y≈1440) don't cover the key action, every second changes.
+5. **Export to HyperFrames** (the delivery pipeline – the user asked for the `hyperframes@hyperframes`
+   plugin, marketplace `heygen-com/hyperframes`): `node hf-export.mjs episodes/<slug>` → `video/<slug>/`.
+   The project holds the 3D layer as a `<canvas>` clip driven by `hf-seek`, every subtitle card as its own
+   HTML clip, the end card as an HTML clip with GSAP pops and Studio variables (title / question / follow
+   line), the voice and every SFX cue as separate `<audio>` clips – everything editable in the HyperFrames
+   desktop app. Load the `hyperframes` / `hyperframes-cli` skills for the CLI rules.
+   `HF="node <plugin>/skills/hyperframes/scripts/plugin-cli.mjs"` (plugin cache:
+   `~/.claude/plugins/cache/hyperframes/hyperframes/<version>/`), always with `NODE_USE_ENV_PROXY=1`:
+   `$HF lint` → `$HF snapshot --at 1,5,20,48` (read the contact sheet) →
+   `$HF render --quality delivery --crf 17 -o ../<slug>.mp4` (background; ~0.5–1 h for 60 s on 4 CPUs).
+   Fallback without HyperFrames: `node render.mjs episodes/<slug>` → `engine/out/<slug>.mp4`.
+6. Verify the mp4 (`ffprobe` size/duration, a few decoded frames, loudness ≈ -14 LUFS – normalise with
+   `$HF normalize-audio` or ffmpeg `loudnorm` if needed), send it to the user + a caption with hashtags
    (#overengineered #lifehacks #3danimation #funny #everydayproblems + topic tags).
 7. Commit the episode source (not `out/`, `.cache/`, `node_modules/`).
 
 ## Environment setup (fresh container)
 ```bash
-cd engine && npm install                      # three, fonts
-apt-get install -y espeak-ng                  # only for offline timing previews
+cd engine && npm install                      # three, gsap, fonts
+apt-get install -y espeak-ng libegl1          # espeak only for offline timing previews
+claude plugin marketplace add heygen-com/hyperframes && claude plugin install hyperframes@hyperframes
 ```
 Playwright + Chromium are pre-installed (`/opt/node-tools/node_modules/playwright`). The ElevenLabs key is
 injected by the environment proxy for `api.elevenlabs.io` (locally: `ELEVENLABS_API_KEY`). If the key is

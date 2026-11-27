@@ -21,6 +21,14 @@ engine/
   episodes/<slug>/episode.js
 ```
 
+## HyperFrames export (delivery)
+`node hf-export.mjs episodes/<slug> [--out ../video/<slug>] [--tts eleven] [--fast]` writes a self-contained
+HyperFrames project (no network at render time): `index.html` (root `#main`, 1080×1920, 30 fps),
+`lib/engine` (this engine, imports rewritten to relative paths), `lib/episode.js`, `lib/timeline.js`,
+`lib/three`, `lib/gsap.min.js`, `assets/audio` (voice.wav + sfx), `assets/fonts`.
+The 3D setup is registered as `window.__hf.buildReady.scene3d`; each `hf-seek` calls
+`director.drawFrame(t)` with `overlays:false` (captions/end card are HTML clips instead).
+
 ## CLI
 ```
 cd engine

@@ -11,5 +11,6 @@ ridiculous engineering by the channel character **Gizmo** (orange hoodie, giant 
 ```bash
 cd engine && npm install
 node render.mjs episodes/charger-cable --stills --fast   # quick contact sheets
-node render.mjs episodes/charger-cable                   # full video -> engine/out/charger-cable.mp4
+node hf-export.mjs episodes/charger-cable              # HyperFrames project -> video/charger-cable/
+# then render with the HyperFrames plugin CLI (see the skill)
 ```

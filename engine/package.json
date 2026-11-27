@@ -12,6 +12,7 @@
   "dependencies": {
     "@fontsource/inter": "^5.1.0",
     "@fontsource/luckiest-guy": "^5.1.0",
+    "gsap": "^3.12.5",
     "three": "^0.170.0"
   },
   "type": "module"
