@@ -461,7 +461,7 @@ export default function build({ THREE, world, Character, mixPose, addPose, walkP
   });
   // SCREEN CU: feed blur, then the heart pops on a 2019 photo
   shots.screen = S({
-    shadowSize: 2, blur: 2,
+    shadowSize: 2, blur: 2, noSubcuts: true,
     apply: (c) => {
       resetRoom();
       showArm(c);

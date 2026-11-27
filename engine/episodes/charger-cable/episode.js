@@ -14,30 +14,45 @@ export const script = [
   { id: 'f1b', say: 'tie twelve extension cables together.', shot: 'ext' },
   { id: 'f1c', say: 'Perfect!', shot: 'perfect' },
   { id: 'f1d', say: 'Except at night,', shot: 'trip' },
-  { id: 'f1e', say: 'you trip over every single one.', shot: 'trip' },
+  { id: 'f1e', say: 'you trip over every single one.', shot: 'trip', pause: 0.2 },
+  { id: 'f1f', say: 'Every. Single. Night.', shot: 'trip', pause: 0.3 },
 
   { id: 'f2a', say: 'So,', shot: 'ceiling' },
   { id: 'f2b', say: 'run them across the ceiling instead.', shot: 'ceiling' },
   { id: 'f2c', say: 'No more tripping!', shot: 'walkHappy' },
   { id: 'f2d', say: 'Unfortunately,', shot: 'tangle' },
   { id: 'f2e', say: 'every time you roll over,', shot: 'tangle' },
-  { id: 'f2f', say: 'you get yanked out of bed.', shot: 'yank' },
+  { id: 'f2f', say: 'you get yanked out of bed.', shot: 'yank', pause: 0.3 },
 
   { id: 'f3a', say: 'Fine.', shot: 'battery' },
   { id: 'f3b', say: 'Bolt a car battery to your headboard.', shot: 'battery' },
   { id: 'f3c', say: 'Nice and charged.', shot: 'smug' },
   { id: 'f3d', say: 'Except it weighs as much as a fridge,', shot: 'sag' },
   { id: 'f3e', say: 'and your bed drops through the floor.', shot: 'crash' },
+  { id: 'f3f', say: 'Straight onto the sofa.', shot: 'comfy' },
+  { id: 'f3g', say: 'Comfy, though.', shot: 'comfy', pause: 0.35 },
 
   { id: 'f4a', say: 'Easy.', shot: 'roof' },
   { id: 'f4b', say: 'Cover the whole roof in solar panels,', shot: 'roof' },
   { id: 'f4c', say: 'and add a wind turbine.', shot: 'turbine' },
   { id: 'f4d', say: 'Now your house powers', shot: 'street' },
   { id: 'f4e', say: 'the entire street!', shot: 'street' },
+  { id: 'f4f', say: 'Even the lampposts.', shot: 'street', pause: 0.25 },
+
+  { id: 'g1', say: 'Except now,', shot: 'queue' },
+  { id: 'g2', say: 'every neighbour wants to charge their phone', shot: 'queue' },
+  { id: 'g3', say: 'in your bedroom.', shot: 'queue2', pause: 0.3 },
+  { id: 'g4', say: 'So,', shot: 'tower' },
+  { id: 'g5', say: 'build a charging tower in the front garden,', shot: 'tower' },
+  { id: 'g6', say: 'with a hundred plugs,', shot: 'plugs' },
+  { id: 'g7', say: 'a ticket machine,', shot: 'plugs' },
+  { id: 'g8', say: 'and a waiting room.', shot: 'waiting' },
+  { id: 'g9', say: 'Business is booming.', shot: 'waiting', pause: 0.4 },
 
   { id: 'tw1', say: 'And your phone?', shot: 'twist' },
   { id: 'tw2', say: 'Still on one percent,', shot: 'twist' },
-  { id: 'tw3', say: 'because you never plugged it in.', shot: 'twist2' },
+  { id: 'tw3', say: 'because you never plugged it in.', shot: 'twist2', pause: 0.4 },
+  { id: 'tw4', say: 'Classic.', shot: 'twist2', pause: 0.6 },
   { id: 'cta', say: 'Which fix would you use?', shot: 'outro' },
 ];
 
@@ -74,6 +89,17 @@ export const sfx = [
   { at: 'f4c', word: 3, sound: 'whoosh', gain: -10 },
   { at: 'f4d', word: 2, sound: 'powerup', gain: -10 },
   { at: 'f4e', word: 1, sound: 'ding', gain: -12 },
+  { at: 'f3f', sound: 'boing', gain: -12 },
+  { at: 'g2', word: 1, sound: 'swish', gain: -14 },
+  { at: 'g3', word: 2, sound: 'thud', gain: -14 },
+  { at: 'g5', word: 2, sound: 'riser', gain: -12 },
+  { at: 'g5', word: 3, sound: 'whoosh', gain: -9 },
+  { at: 'g6', word: 2, sound: 'pop', gain: -12 },
+  { at: 'g6', word: 3, sound: 'pop2', gain: -12 },
+  { at: 'g7', word: 1, sound: 'clank', gain: -10 },
+  { at: 'g7', word: 2, sound: 'ding', gain: -14 },
+  { at: 'g8', word: 2, sound: 'pop2', gain: -9 },
+  { at: 'g9', word: 2, sound: 'ding', gain: -10 },
   { at: 'tw2', word: 2, sound: 'powerdown', gain: -10 },
   { at: 'tw3', word: 4, sound: 'thud', gain: -14 },
   { at: 'cta', sound: 'pop', gain: -8 },
@@ -301,7 +327,40 @@ export default function build({ THREE, world, Character, mixPose, addPose, walkP
   for (const x of [-6, 6]) { const l = P.growCable([[0, 7.9, 0], [x * 0.5, 6.8, 13], [x, 6.4, 24]], 0.06, '#ff8c1a'); l.userData.dist = 30; town.add(l); powerLines.push(l); }
   const ourPlug = new THREE.Mesh(new THREE.SphereGeometry(0.3, 12, 8), emissive('#ffcc55', 2)); at(ourPlug, 0, 7.9, 0); town.add(ourPlug);
 
-  const sets = [bedroom, living, town, gizSet];
+  // charging tower in the front garden (loop 5)
+  const cTower = new THREE.Group();
+  const tBody = box(1.6, 7, 1.6, '#ff8c1a', 0.12); tBody.position.y = 3.5;
+  const tCap = box(2.0, 0.5, 2.0, '#2b2e35', 0.1); tCap.position.y = 7.25;
+  const tBolt = new THREE.Mesh(new THREE.ConeGeometry(0.35, 0.9, 4), emissive('#ffe14d', 2.5)); tBolt.position.y = 7.95;
+  cTower.add(tBody, tCap, tBolt);
+  const plugs = [];
+  for (let side = 0; side < 4; side++) for (let r = 0; r < 5; r++) for (let q = 0; q < 5; q++) {
+    const pl = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.2, 0.05), new THREE.MeshStandardMaterial({ color: '#f4f4f4', emissive: '#3cff6b', emissiveIntensity: 0 }));
+    const a = side * Math.PI / 2;
+    const u = -0.56 + q * 0.28, y = 1.4 + r * 0.55;
+    pl.position.set(Math.sin(a) * 0.83 + Math.cos(a) * u, y, Math.cos(a) * 0.83 - Math.sin(a) * u);
+    pl.rotation.y = a;
+    pl.userData.order = r * 0.2 + q * 0.05 + side * 0.02;
+    cTower.add(pl); plugs.push(pl);
+  }
+  const ticket = group(box(0.6, 1.5, 0.5, '#d63031', 0.06), box(0.4, 0.25, 0.02, emissive('#ffe14d', 1.5), 0));
+  ticket.children[1].position.set(0, 1.15, 0.26); ticket.children[0].position.y = 0.75;
+  at(ticket, 1.6, 0, 1.3, -0.3); cTower.add(ticket);
+  const waiting = new THREE.Group();
+  const wr = box(3.2, 2.2, 2.0, '#e8f1f8', 0.08); wr.position.y = 1.1;
+  const wrRoof = box(3.5, 0.2, 2.3, '#2e86de', 0.05); wrRoof.position.y = 2.3;
+  const wrSign = P.sign('WAITING ROOM', { w: 2.4, h: 0.45, bg: '#2e86de', fg: '#ffffff', border: '#ffffff' }); wrSign.position.set(0, 2.7, 0.9);
+  waiting.add(wr, wrRoof, wrSign);
+  at(waiting, -3.4, 0, 1.0); cTower.add(waiting);
+  at(cTower, 5.0, 0, 4.3);
+  town.add(cTower);
+  // neighbours (same rig, own colours, no goggles = only Gizmo wears them)
+  const NB = [['#3a7bd5', '#4a2c1a'], ['#e84393', '#1b1b1b'], ['#00b894', '#c98d2a'], ['#6c5ce7', '#5b3a1f'], ['#fdcb6e', '#2d2d2d'], ['#d63031', '#7a4a24']];
+  const neighbours = NB.map(([hoodie, hair], i) => { const n = new Character({ hoodie, hoodieDark: hoodie, hair, noGoggles: true, skin: ['#f1c7a5', '#c68e62', '#8d5a3b'][i % 3] }); n.setGoggles(0); return n; });
+  const nbSet = group(...neighbours.map((n) => n.root));
+  const nbPhones = neighbours.map(() => { const ph = P.phone('#22252d'); ph.scale.setScalar(1.6); nbSet.add(ph); return ph; });
+
+  const sets = [bedroom, living, town, gizSet, nbSet];
 
   // ============ helpers ============
   const showFloorCord = (u) => { floorCord.visible = u > 0; floorCord.userData.grow(u); junctions.forEach((j, i) => { const s = A.pop(u * 12, i + 0.5, 0.6); j.scale.setScalar(s); j.visible = s > 0.01; }); };
@@ -582,6 +641,7 @@ export default function build({ THREE, world, Character, mixPose, addPose, walkP
   shots.roof = {
     preset: 'sunset', set: [town], shadowSize: 22,
     apply: (c) => {
+      cTower.visible = false;
       const t0 = c.at('f4b', 1);
       panels.forEach((p) => { const s = A.pop(c.t, t0 + p.userData.order * 0.14, 0.35); p.scale.setScalar(Math.max(0.001, s)); p.visible = s > 0.001; });
       turbine.visible = false; powerLines.forEach((l) => (l.visible = false)); ourPlug.visible = false;
@@ -594,6 +654,7 @@ export default function build({ THREE, world, Character, mixPose, addPose, walkP
   shots.turbine = {
     preset: 'sunset', set: [town], shadowSize: 22,
     apply: (c) => {
+      cTower.visible = false;
       panels.forEach((p) => { p.visible = true; p.scale.setScalar(1); });
       powerLines.forEach((l) => (l.visible = false)); ourPlug.visible = false;
       const t0 = c.at('f4c', 2) - 0.1;
@@ -610,6 +671,7 @@ export default function build({ THREE, world, Character, mixPose, addPose, walkP
   shots.street = {
     preset: 'dusk', set: [town], shadowSize: 45,
     apply: (c) => {
+      cTower.visible = false;
       panels.forEach((p) => { p.visible = true; p.scale.setScalar(1); });
       turbine.visible = true; turbine.scale.set(1, 1, 1); rotor.rotation.z = -c.T * 2.2;
       ourPlug.visible = true;
@@ -619,6 +681,100 @@ export default function build({ THREE, world, Character, mixPose, addPose, walkP
       houses[3].userData.setLit(1);
       lampHeads.forEach((l) => { const d = Math.abs(l.position.x); l.material.emissiveIntensity = 4 * A.tween(c.t, t0 + 0.5 + d * 0.02, t0 + 0.7 + d * 0.02); });
       return C.move(c.u, { pos: [10, 16, 30], look: [0, 3, 4], fov: 45 }, { pos: [16, 34, 52], look: [0, 0, 6], fov: 50 }, 'outCubic');
+    },
+  };
+
+  // COMFY: aftermath – bed on the living-room floor, Gizmo sits up, thumbs up in the dust
+  shots.comfy = {
+    preset: 'indoor', set: [living, gizSet], shadowSize: 4,
+    apply: (c) => {
+      bed2.visible = true; bed2.position.set(-1.0, 0, -0.9); bed2.rotation.set(0, 0, 0);
+      debris.forEach((d) => { d.visible = true; d.position.set(d.userData.x, 0.03, d.userData.z); d.rotation.set(0, d.userData.r, 0); });
+      dustBig.userData.update(0.9 + c.t * 0.3, 1.4);
+      lPhone.visible = false; plug.visible = false; lCable.visible = false;
+      giz.pose(mixPose('sit', { y: -0.45, lHip: [-90, 0, 4], rHip: [-90, 0, -4], lKnee: [10, 0, 0], rKnee: [10, 0, 0], rShoulder: [-60, 0, -40], rElbow: [-90, 0, 0], lShoulder: [0, 0, 20] }, 1));
+      giz.place(-1.0, 0.2, -1.6, 0);
+      giz.expression(c.t > c.at('f3g') ? 'smug' : 'happy'); giz.setGoggles(0);
+      return { ...C.move(c.u, { pos: [1.2, 1.3, 1.6], look: [-1.0, 0.9, -1.2], fov: 44 }, { pos: [0.9, 1.2, 1.2], look: [-1.0, 0.95, -1.2], fov: 42 }), dof: 0.2 };
+    },
+  };
+
+  // QUEUE: dusk street – a line of neighbours with phones marches toward Gizmo's front door
+  const townLit = () => {
+    panels.forEach((p) => { p.visible = true; p.scale.setScalar(1); });
+    turbine.visible = true; turbine.scale.set(1, 1, 1);
+    powerLines.forEach((l) => { l.visible = true; l.userData.grow(1); });
+    ourPlug.visible = true;
+    houses.forEach((h) => h.userData.setLit(1));
+    lampHeads.forEach((l) => (l.material.emissiveIntensity = 2.2));
+  };
+  const placeQueue = (c, mode) => {
+    neighbours.forEach((n, i) => {
+      let x, z, yaw, pose;
+      if (mode === 'walk') { x = 14 + i * 1.6 - c.t * 1.4; z = 9.4; yaw = -90; pose = walkPose(c.t * 1.3 + i * 0.37); }
+      else if (mode === 'door') { x = 1.2 + i * 0.9; z = 3.8 + i * 0.25; yaw = -110; pose = idleBreath(c.T + i, 'idle'); }
+      else { x = 2.2 + (i % 3) * 0.9; z = 6.2 + Math.floor(i / 3) * 0.9; yaw = 180; pose = idleBreath(c.T + i, 'idle'); }
+      n.pose(addPose(pose, { rShoulder: [-70, 0, 0], rElbow: [-60, 0, 0] }));
+      n.place(x, 0.12, z, yaw);
+      n.expression(['happy', 'neutral', 'grin', 'happy', 'smug', 'neutral'][i]);
+      const h = n.worldOf('rHand', [0, -0.08, 0.05]);
+      nbPhones[i].position.copy(h); nbPhones[i].rotation.set(-0.3, (yaw * Math.PI) / 180, 0);
+    });
+  };
+  shots.queue = {
+    preset: 'dusk', set: [town, nbSet], shadowSize: 18,
+    apply: (c) => {
+      townLit(); rotor.rotation.z = -c.T * 2.2; cTower.visible = false;
+      placeQueue(c, 'walk');
+      return C.move(c.u, { pos: [16, 1.7, 15], look: [8, 1.1, 9.4], fov: 42 }, { pos: [13, 1.6, 14], look: [5, 1.1, 9.4], fov: 42 });
+    },
+  };
+  shots.queue2 = {
+    preset: 'dusk', set: [town, nbSet, gizSet], shadowSize: 10,
+    apply: (c) => {
+      townLit(); rotor.rotation.z = -c.T * 2.2; cTower.visible = false;
+      placeQueue(c, 'door');
+      giz.pose(idleBreath(c.T, 'shrug')); giz.place(-0.8, 0.12, 3.6, 30); giz.expression('sad'); giz.setGoggles(0);
+      return { ...C.move(c.u, { pos: [3.5, 1.6, 9.5], look: [0.5, 1.2, 3.6], fov: 40 }, { pos: [3.0, 1.5, 8.6], look: [0.5, 1.2, 3.6], fov: 38 }), dof: 0.15 };
+    },
+  };
+  // TOWER: the charging tower shoots up out of the front garden (outBack), crane up
+  shots.tower = {
+    preset: 'dusk', set: [town, gizSet], shadowSize: 18, blur: 2,
+    apply: (c) => {
+      townLit(); rotor.rotation.z = -c.T * 2.2;
+      const tT = c.at('g5', 3);
+      const rise = A.tween(c.t, tT, tT + 0.65, 'outBack');
+      cTower.visible = rise > 0.001; cTower.scale.set(1, Math.max(0.001, rise), 1);
+      ticket.visible = false; waiting.visible = false; plugs.forEach((p) => (p.material.emissiveIntensity = 0));
+      giz.pose(idleBreath(c.T, 'pointUp')); giz.place(3.2, 0.12, 6.4, 150); giz.expression('determined'); giz.setGoggles(1);
+      return C.move(c.u, { pos: [-2, 1.5, 15], look: [4.5, 2.5, 4.3], fov: 46 }, { pos: [-3, 4.5, 15.5], look: [4.8, 5.5, 4.3], fov: 48 }, 'inOutCubic');
+    },
+  };
+  // PLUGS: close on the tower face – 100 plugs light up in a wave, ticket machine pops
+  shots.plugs = {
+    preset: 'dusk', set: [town], shadowSize: 6,
+    apply: (c) => {
+      townLit(); cTower.visible = true; cTower.scale.set(1, 1, 1); waiting.visible = false;
+      const t0 = c.at('g6', 1);
+      plugs.forEach((p) => { const k = A.pop(c.t, t0 + p.userData.order, 0.3); p.scale.setScalar(Math.max(0.001, k)); p.material.emissiveIntensity = c.t > t0 + p.userData.order ? 1.6 : 0; });
+      const tk = c.at('g7', 1);
+      ticket.visible = c.t > tk; ticket.scale.setScalar(Math.max(0.001, A.pop(c.t, tk, 0.4)));
+      return { ...C.move(c.u, { pos: [7.4, 2.4, 9.0], look: [5.0, 2.4, 5.1], fov: 40 }, { pos: [6.9, 1.6, 8.0], look: [5.6, 1.4, 5.3], fov: 40 }), dof: 0.15 };
+    },
+  };
+  // WAITING: waiting room pops, neighbours queue and sit, Gizmo cheers in front – wide
+  shots.waiting = {
+    preset: 'dusk', set: [town, gizSet, nbSet], shadowSize: 14,
+    apply: (c) => {
+      townLit(); rotor.rotation.z = -c.T * 2.2;
+      cTower.visible = true; cTower.scale.set(1, 1, 1); ticket.visible = true; ticket.scale.setScalar(1);
+      plugs.forEach((p) => { p.scale.setScalar(1); p.material.emissiveIntensity = 1.6; });
+      const tw = c.at('g8', 2);
+      waiting.visible = c.t > tw; waiting.scale.setScalar(Math.max(0.001, A.pop(c.t, tw, 0.45)));
+      placeQueue(c, 'garden');
+      giz.pose(idleBreath(c.T, c.t > c.at('g9') ? 'cheer' : 'handsHips')); giz.place(4.2, 0.12, 7.2, 200); giz.expression('grin'); giz.setGoggles(1);
+      return C.orbit(c.u, { center: [3.5, 2.0, 5.0], radius: 11, height: 4.5, a0: 25, a1: 5, fov: 46 });
     },
   };
 
@@ -654,14 +810,15 @@ export default function build({ THREE, world, Character, mixPose, addPose, walkP
 
   // OUTRO under the end card: slow orbit around the lit-up house + spinning turbine
   shots.outro = {
-    preset: 'dusk', set: [town], shadowSize: 25,
+    preset: 'dusk', set: [town], noSubcuts: true, shadowSize: 25,
     apply: (c) => {
+      cTower.visible = true; cTower.scale.set(1, 1, 1); ticket.visible = true; ticket.scale.setScalar(1); waiting.visible = true; waiting.scale.setScalar(1); plugs.forEach((p) => { p.scale.setScalar(1); p.material.emissiveIntensity = 1.6; });
       panels.forEach((p) => { p.visible = true; p.scale.setScalar(1); });
       turbine.visible = true; turbine.scale.set(1, 1, 1); rotor.rotation.z = -c.T * 2.2;
       powerLines.forEach((l) => { l.visible = true; l.userData.grow(1); });
       ourPlug.visible = true;
       houses.forEach((h) => h.userData.setLit(1));
-      lampHeads.forEach((l) => (l.material.emissiveIntensity = 4));
+      lampHeads.forEach((l) => (l.material.emissiveIntensity = 2.2));
       return C.orbit(c.u, { center: [0, 4, 2], radius: 22, height: 9, a0: -20, a1: 10, fov: 48 });
     },
   };

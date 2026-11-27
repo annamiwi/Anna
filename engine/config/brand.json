@@ -7,11 +7,17 @@
   },
   "voice": {
     "engine": "auto",
-    "id": "Xb7hH8MSUJpSbSDYk0k2",
-    "name": "Alice (dry British female, premade)",
+    "id": "JBFqnCBsd6RMkjVDRZzb",
+    "name": "George (smooth British male storyteller, premade)",
     "model": "eleven_multilingual_v2",
-    "settings": { "stability": 0.62, "similarity_boost": 0.8, "style": 0.08, "use_speaker_boost": true, "speed": 1.0 },
-    "espeak": "en-gb+f3"
+    "settings": {
+      "stability": 0.55,
+      "similarity_boost": 0.8,
+      "style": 0.1,
+      "use_speaker_boost": true,
+      "speed": 1.0
+    },
+    "espeak": "en-gb"
   },
   "endcard": {
     "title": "OVER-ENGINEERED",

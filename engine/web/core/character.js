@@ -313,6 +313,7 @@ export class Character {
 
   /** 0 = goggles resting on the forehead, 1 = snapped down over the eyes */
   setGoggles(u) {
+    if (this.look.noGoggles) { this.goggles.visible = false; for (const e of this.lensEyes) e.visible = false; for (const e of this.face.eyes) e.visible = true; return; }
     this.goggles.rotation.x = lerp(-0.62, 0.0, u);
     const down = u > 0.85;
     for (const e of this.lensEyes) e.visible = down;

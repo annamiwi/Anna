@@ -28,7 +28,7 @@ export function chunkWords(words, { maxWords = 4, maxChars = 24 } = {}) {
   return chunks;
 }
 
-export function buildTimeline({ script, segments, cutLead = 0.08, tail = 1.8, endcard }) {
+export function buildTimeline({ script, segments, cutLead = 0.08, tail = 1.8, endcard, maxShot = 1.35, minShot = 0.55 }) {
   const segById = Object.fromEntries(segments.map((s) => [s.id, s]));
   // shots
   const shots = [];
@@ -46,6 +46,25 @@ export function buildTimeline({ script, segments, cutLead = 0.08, tail = 1.8, en
   const lastSeg = segments.at(-1);
   const duration = +(lastSeg.end + tail).toFixed(3);
   shots.forEach((s, i) => (s.end = i < shots.length - 1 ? shots[i + 1].start : duration));
+
+  // attention-span rule: no picture lasts longer than ~maxShot seconds. Long shots are split at word
+  // starts into sub-cuts; each piece keeps the parent's clock (animation continues) but the director
+  // gives it a different camera angle (punch-in / side switch), like a fast-cut edit.
+  const words = segments.flatMap((g) => g.words.map((w) => w.start - 0.04));
+  const pieces = [];
+  for (const sh of shots) {
+    const len = sh.end - sh.start;
+    const n = Math.max(1, Math.round(len / maxShot + 0.15));
+    const cuts = [];
+    for (let k = 1; k < n; k++) {
+      const ideal = sh.start + (len * k) / n;
+      const cand = words.filter((w) => w > sh.start + minShot && w < sh.end - minShot && (!cuts.length || w > cuts.at(-1) + minShot));
+      if (!cand.length) break;
+      cuts.push(cand.reduce((b, w) => (Math.abs(w - ideal) < Math.abs(b - ideal) ? w : b)));
+    }
+    const bounds = [sh.start, ...cuts, sh.end];
+    for (let k = 0; k < bounds.length - 1; k++) pieces.push({ key: sh.key, start: +bounds[k].toFixed(3), end: +bounds[k + 1].toFixed(3), sub: k, subCount: bounds.length - 1, parentStart: sh.start, parentEnd: sh.end, firstSeg: sh.firstSeg });
+  }
 
   // subtitles
   const chunks = [];
@@ -65,7 +84,7 @@ export function buildTimeline({ script, segments, cutLead = 0.08, tail = 1.8, en
     const s = endcard.at ? segById[endcard.at] : null;
     ec = { ...endcard, start: s ? s.start - 0.05 : duration - 3 };
   }
-  return { duration, shots, segments, chunks, endcard: ec };
+  return { duration, shots: pieces, scenes: shots, segments, chunks, endcard: ec };
 }
 
 /** resolve sfx cues ({at:segId, word?, offset?, sound, gain}) to absolute times */
