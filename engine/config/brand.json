@@ -1,0 +1,22 @@
+{
+  "channel": "Over-Engineered",
+  "catchphrase": "Let's over-engineer that.",
+  "character": {
+    "name": "Gizmo",
+    "description": "Wooden-doll style inventor: orange hoodie (hood + rolled sleeves), oversized yellow safety goggles resting on the forehead that snap down over the eyes on the catchphrase, tool belt with wrench, messy red hair, charcoal cargo trousers, white sneakers with orange soles."
+  },
+  "voice": {
+    "engine": "auto",
+    "id": "Xb7hH8MSUJpSbSDYk0k2",
+    "name": "Alice (dry British female, premade)",
+    "model": "eleven_multilingual_v2",
+    "settings": { "stability": 0.62, "similarity_boost": 0.8, "style": 0.08, "use_speaker_boost": true, "speed": 1.0 },
+    "espeak": "en-gb+f3"
+  },
+  "endcard": {
+    "title": "OVER-ENGINEERED",
+    "line1": "WHICH FIX WOULD YOU USE?",
+    "line2": "FOLLOW FOR MORE FIXES",
+    "hideSubs": false
+  }
+}
