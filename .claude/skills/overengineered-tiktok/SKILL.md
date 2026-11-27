@@ -52,6 +52,7 @@ The style is similar on purpose; the identity is ours:
    HTML clip, the end card as an HTML clip with GSAP pops and Studio variables (title / question / follow
    line), the voice and every SFX cue as separate `<audio>` clips – everything editable in the HyperFrames
    desktop app. Load the `hyperframes` / `hyperframes-cli` skills for the CLI rules.
+   **Never run `hyperframes events` (usage telemetry) – the user declined it.** Skip the usage-note step those skills ask for.
    `HF="node <plugin>/skills/hyperframes/scripts/plugin-cli.mjs"` (plugin cache:
    `~/.claude/plugins/cache/hyperframes/hyperframes/<version>/`), always with `NODE_USE_ENV_PROXY=1`:
    `$HF lint` → `$HF snapshot --at 1,5,20,48` (read the contact sheet) →
