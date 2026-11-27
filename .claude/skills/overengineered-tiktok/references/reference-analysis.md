@@ -8,6 +8,7 @@ at 1 fps contact sheets + 10–15 fps bursts around cuts, scene-cut detection, l
 | A `ZGd4eTKeU` | "Why is it already pitch black when you leave school at four o'clock?" (night) | 63 s | ~27 real cuts | 2.3 s |
 | B `ZGd4eVPmK` | "Why is there always a tiny stone in your shoe when you're already halfway there?" (park, sunset) | 65 s | 30 | 2.2 s |
 | C `ZGd4eEsTj` | "Why do you leave with wetter hands than you went in with?" (school toilet, then car park) | 64 s | 24 | 2.7 s |
+| D `ZGd4d1pa7` | "Why does one mosquito ruin your entire night?" (bedroom at night) | 76 s | 34 | 2.2 s |
 
 \* ffmpeg `select='gt(scene,0.12)'`; bursts of hits within 0.1 s in A are light flicker, not cuts.
 
@@ -118,3 +119,23 @@ The narration in all three is ENGLISH (British). Our videos are English too, wit
 4. Escalation in scale is the real joke; the last fix is ridiculous at world-scale.
 5. The twist undercuts everything in one line (the problem was never solved).
 6. Retention: a new visual every ~2 s, a new subtitle card every ~0.8–1.2 s, no dead air.
+
+---
+
+## 10. Reference D (mosquito, 76 s) – what it adds
+* **Longer and slower-feeling:** 76 s, ~190 words, but 35 pauses (0.25–0.45 s). Every cut lands exactly
+  on a pause end = the start of the next phrase (cut list and silence-end list match to ±0.05 s).
+* **Staccato deadpan lines**, many 1–3 words: "Switch it off." "Finally." "Some peace." "You want your
+  water? That's outside." "Lie down. Get comfortable. As comfortable as you can." "Wait." "Right."
+  The joke rhythm is: setup line → tiny beat → flat one-word payoff.
+* **One-object build-up instead of a city-scale finale:** everything happens in one bedroom; a single
+  solution (net → wearable net → spacers + rigid panels → helmet → cooling + filtered air backpack →
+  hoses → gloves) becomes a full space suit. Each add-on is one line + one pop.
+* **Night interior lighting:** cool moonlight through a window with a starry sky + navy curtains, warm
+  bedside lamp pool (orange-white), white bedding, saturated navy/yellow props; still soft shadows.
+* **Materials:** transparent mesh/net (grid texture with alpha), glass helmet with fog (opacity ramp),
+  wind streaks for the fan blast, a tiny 3D mosquito in macro close-ups.
+* **Twist = callback:** the mosquito ends up *inside* the helmet ("On the inside." "Try swatting it."
+  "Right." "Mosquito-proof. From both sides.").
+* **No advert end card:** ends on the punchline close-up and a ~2 s silent hold (74.1–76.4 s silent).
+  (We keep our short brand end card, but always give the final punchline a 0.5–0.7 s beat first.)

@@ -40,7 +40,14 @@ fs.mkdirSync(path.join(OUT, 'assets', 'audio', 'sfx'), { recursive: true });
 const voice = await synthesize(ep.script, brand.voice, { cacheDir: path.join(CACHE, 'tts'), outWav: path.join(OUT, 'assets', 'audio', 'voice.wav'), engine: opt('tts', brand.voice.engine || 'auto') });
 if (voice.engine !== 'eleven') console.warn('  ! espeak fallback voice – timing preview only');
 const endcard = ep.endcard ? { ...brand.endcard, ...ep.endcard } : null;
-const TL = buildTimeline({ script: ep.script, segments: voice.segments, endcard, tail: ep.tail ?? 1.6 });
+const TL = buildTimeline({ script: ep.script, segments: voice.segments, endcard, tail: ep.tail ?? 2.0 });
+// channel rule: every video runs at least 60 s (story incl. end card), unless explicitly allowed
+const MIN_DUR = ep.minDuration ?? 60;
+if (TL.duration < MIN_DUR && !opt('allow-short', false)) {
+  console.error(`✗ video is ${TL.duration.toFixed(1)} s – the channel minimum is ${MIN_DUR} s. Lengthen the script (another escalation loop / more beats) or pass --allow-short for tests.`);
+  process.exit(2);
+}
+
 TL.brand = brand;
 TL.fast = !!opt('fast', false);
 const D = TL.duration;

@@ -278,7 +278,7 @@ export function phone(color = '#1d1f24') {
   c.width = 256; c.height = 512;
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
-  const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.066, 0.137), new THREE.MeshStandardMaterial({ map: tex, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: 0.9, roughness: 0.25 }));
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.066, 0.137), new THREE.MeshStandardMaterial({ map: tex, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: 0.55, roughness: 0.25 }));
   scr.position.z = 0.0051;
   g.add(scr);
   g.userData.setScreen = (fn) => { const x = c.getContext('2d'); fn(x, 256, 512); tex.needsUpdate = true; };

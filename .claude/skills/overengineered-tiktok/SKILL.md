@@ -1,13 +1,13 @@
 ---
 name: overengineered-tiktok
-description: Produce a complete English 9:16 TikTok video (≈60 s, 1080x1920, voice-over, subtitles, SFX, end card) in the "absurdly over-engineered fix for an everyday problem" niche, starring the channel's recurring 3D character Gizmo, rendered fully in code (three.js scene engine + ElevenLabs voice, assembled and rendered with the HyperFrames plugin). Use whenever the user asks for a new video / episode / TikTok / script for their channel, wants to tweak an existing episode, or asks about the video style, character, structure or rendering pipeline.
+description: Produce a complete English 9:16 TikTok video (at least 60 s, typically 65–75 s, 1080x1920, voice-over, subtitles, SFX, end card) in the "absurdly over-engineered fix for an everyday problem" niche, starring the channel's recurring 3D character Gizmo, rendered fully in code (three.js scene engine + ElevenLabs voice, assembled and rendered with the HyperFrames plugin). Use whenever the user asks for a new video / episode / TikTok / script for their channel, wants to tweak an existing episode, or asks about the video style, character, structure or rendering pipeline.
 ---
 
 # Over-Engineered TikTok videos
 
 You make the user's TikTok videos end to end with code. The niche: a relatable everyday annoyance is
 "fixed" with increasingly ridiculous engineering, in a soft low-poly 3D style. The visual language was
-reverse-engineered frame by frame from three reference videos – read
+reverse-engineered frame by frame from four reference videos – read
 `references/reference-analysis.md` before writing a new episode (structure, timing, camera, lighting,
 animation, subtitles, sound). The engine and episode API are in `references/engine-api.md`.
 
@@ -26,17 +26,24 @@ The style is similar on purpose; the identity is ours:
 * End card: our brand title "OVER-ENGINEERED" + question pill + follow pill. Never a Roblox/tycoon
   search-bar card, never "CODE: FIXIT".
 * Own topics only – never redo the references' topics (darkness at 4 pm, stone in shoe, wet hands
-  after the hand dryer).
+  after the hand dryer, mosquito at night).
 
 ## Workflow for a new video
 1. **Topic + script** (show the user the script before rendering if they haven't given one):
    follow the formula in reference-analysis §2: hook "Why is/do … ?" (≤ 3.5 s) → "Let's over-engineer
    that." → 4–6 escalating fix/payoff/fail loops (connectors "First," "So," "Fine." "Easy." /
    payoffs "Perfect!" "Genius!" "Nice and …" / fails "Except …" "Unfortunately, …") → mega-build
-   montage at street/city scale → one-line twist → CTA line ("Which fix would you use?").
-   140–160 words total → ~55–60 s. Every sentence must be drawable. Second person ("you").
+   montage (street/city scale, OR – reference D – one object built up absurdly in one room) → callback
+   twist → CTA line ("Which fix would you use?").
+   **Length rule (user): every video is at least 60 s** – target 65–75 s = **180–210 words** with
+   short deadpan staccato beats ("Easy." "Hands free." "Gone." "Finally. Peace."). The pipeline refuses
+   anything under 60 s (`--allow-short` only for tests). Every sentence must be drawable. Second person.
+   **Voice rule (user: no choppy voice):** the whole script is read in ONE ElevenLabs request (natural
+   flow, nothing stitched or clipped); line timings come from the character alignment. Comedic beats get
+   `pause: 0.3–0.7` on the line (inserted as an SSML break) – never split the audio.
 2. **Episode file**: copy `engine/episodes/charger-cable/` to `engine/episodes/<slug>/` and rewrite
-   `episode.js` (script, sfx cues, sets, shots). Re-use props/characters; build new props from
+   `episode.js` (script, sfx cues, sets, shots); `episodes/phone-face/` is the template for a night
+   bedroom episode (warm lamp + moonlight, `phoneInHands`, attaching the character to a moving bed). Re-use props/characters; build new props from
    primitives in the same rounded toy style. One shot key per 1–3 script lines (avg shot ≈ 2.2 s).
 3. **Shot design** – per loop rotate framing: close-up of the fix (DOF) → medium payoff → wide/aerial
    fail or reveal. Every shot moves (push-in, dolly, orbit 10–35°, crane); hard cuts only; shake only on
@@ -58,8 +65,9 @@ The style is similar on purpose; the identity is ours:
    `$HF lint` → `$HF snapshot --at 1,5,20,48` (read the contact sheet) →
    `$HF render --quality delivery --crf 17 -o ../<slug>.mp4` (background; ~0.5–1 h for 60 s on 4 CPUs).
    Fallback without HyperFrames: `node render.mjs episodes/<slug>` → `engine/out/<slug>.mp4`.
-6. Verify the mp4 (`ffprobe` size/duration, a few decoded frames, loudness ≈ -14 LUFS – normalise with
-   `$HF normalize-audio` or ffmpeg `loudnorm` if needed), send it to the user + a caption with hashtags
+6. Verify the mp4 (`ffprobe` size/duration, a few decoded frames). HyperFrames mixes at ≈ -18 LUFS, so
+   always normalise to TikTok loudness: `ffmpeg -i <slug>.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=7
+   -ar 48000 -c:a aac -b:a 192k -movflags +faststart <slug>-final.mp4` (check ≈ -14 LUFS with ebur128), send it to the user + a caption with hashtags
    (#overengineered #lifehacks #3danimation #funny #everydayproblems + topic tags).
 7. Commit the episode source (not `out/`, `.cache/`, `node_modules/`).
 
@@ -75,7 +83,8 @@ missing/invalid the pipeline falls back to espeak and prints a warning – never
 final; tell the user the voice key needs fixing.
 
 ## Quality checklist (before delivering)
-- [ ] 1080×1920, 30 fps, H.264, ≈55–65 s, -14 LUFS, no music bed
+- [ ] 1080×1920, 30 fps, H.264, **≥ 60 s** (65–75 s), -14 LUFS, no music bed
+- [ ] Voice is one continuous take, no clipped word endings, beats via `pause`
 - [ ] Hook problem visible in the very first frame; first subtitle at t < 0.2 s
 - [ ] Goggle snap on the catchphrase; Gizmo's look unchanged (brand consistency)
 - [ ] Each loop escalates in scale; last build is absurd at street/city scale; twist lands in one line

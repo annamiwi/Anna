@@ -48,7 +48,14 @@ if (voice.engine !== 'eleven') console.warn('  ! using espeak fallback voice (El
 
 // ---------- 2. timeline ----------
 const endcard = ep.endcard ? { ...brand.endcard, ...ep.endcard } : null;
-const TL = buildTimeline({ script, segments: voice.segments, endcard, tail: ep.tail ?? 1.6 });
+const TL = buildTimeline({ script, segments: voice.segments, endcard, tail: ep.tail ?? 2.0 });
+// channel rule: every video runs at least 60 s (story incl. end card), unless explicitly allowed
+const MIN_DUR = ep.minDuration ?? 60;
+if (TL.duration < MIN_DUR && !opt('allow-short', false)) {
+  console.error(`✗ video is ${TL.duration.toFixed(1)} s – the channel minimum is ${MIN_DUR} s. Lengthen the script (another escalation loop / more beats) or pass --allow-short for tests.`);
+  process.exit(2);
+}
+
 TL.brand = brand;
 TL.fast = !!opt('fast', false);
 fs.writeFileSync(path.join(WORK, 'timeline.json'), JSON.stringify(TL, null, 1));
