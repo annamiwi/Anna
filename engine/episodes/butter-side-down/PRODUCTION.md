@@ -38,7 +38,7 @@ Sprache im Video: Englisch · Stimme: ElevenLabs „George“ (männlich, ruhig,
 
 ---
 
-## 3. Voiceover (Englisch, 177 Wörter, gesprochen in einem durchgehenden Take)
+## 3. Voiceover (Englisch, 165 Wörter, gesprochen in einem durchgehenden Take)
 
 > Your toast always lands butter side down.
 > That's not bad luck. That's physics.
