@@ -1,6 +1,6 @@
 ---
 name: overengineered-tiktok
-description: Produce a complete English 9:16 TikTok video (at least 60 s, typically 65–75 s, 1080x1920, voice-over, subtitles, SFX, end card) in the "absurdly over-engineered fix for an everyday problem" niche, starring the channel's recurring 3D character Gizmo, rendered fully in code (three.js scene engine + ElevenLabs voice, assembled and rendered with the HyperFrames plugin). Use whenever the user asks for a new video / episode / TikTok / script for their channel, wants to tweak an existing episode, or asks about the video style, character, structure or rendering pipeline.
+description: Produce a complete English 9:16 TikTok video (60–65 s, 1080x1920, voice-over, subtitles, SFX, end card) in the "absurdly over-engineered fix for an everyday problem" niche, starring the channel's recurring 3D character Gizmo, rendered fully in code (three.js scene engine + ElevenLabs voice, assembled and rendered with the HyperFrames plugin). Use whenever the user asks for a new video / episode / TikTok / script for their channel, wants to tweak an existing episode, or asks about the video style, character, structure or rendering pipeline.
 ---
 
 # Over-Engineered TikTok videos
@@ -38,7 +38,7 @@ The style is similar on purpose; the identity is ours:
    payoffs "Perfect!" "Genius!" "Nice and …" / fails "Except …" "Unfortunately, …") → mega-build
    montage (street/city scale, OR – reference D – one object built up absurdly in one room) → callback
    twist → CTA line ("Which fix would you use?").
-   **Length rule (user): every video is at least 60 s** – target 65–75 s = **180–210 words** with
+   **Length rule (user): every video is 60–65 s** = **about 165–180 words** with
    short deadpan staccato beats ("Easy." "Hands free." "Gone." "Finally. Peace."). The pipeline refuses
    anything under 60 s (`--allow-short` only for tests). Every sentence must be drawable. Second person.
    **Voice rule (user: no choppy voice):** the whole script is read in ONE ElevenLabs request (natural
@@ -91,7 +91,7 @@ missing/invalid the pipeline falls back to espeak and prints a warning – never
 final; tell the user the voice key needs fixing.
 
 ## Quality checklist (before delivering)
-- [ ] 1080×1920, 30 fps, H.264, **≥ 60 s** (65–75 s), -14 LUFS, no music bed
+- [ ] 1080×1920, 30 fps, H.264, **60–65 s**, -14 LUFS, no music bed
 - [ ] Voice is one continuous take, no clipped word endings, beats via `pause`
 - [ ] Hook problem visible in the very first frame; first subtitle at t < 0.2 s
 - [ ] Goggle snap on the catchphrase; Gizmo's look unchanged (brand consistency)

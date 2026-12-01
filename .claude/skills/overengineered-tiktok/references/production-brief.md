@@ -55,5 +55,4 @@ Never invent measurements; state assumptions for any calculation.
 ## How this combines with the code pipeline
 The storyboard and prompts are also the spec for our own three.js/HyperFrames render (SKILL.md),
 so the video can be produced here in code without an external generator. Runtime: the brief says
-30–60 s by content; the user's earlier standing rule is at least 60 s, so aim for ~60–65 s unless
-the user says otherwise.
+30–60 s by content, but the user fixed the runtime: every video is 60–65 s (confirmed 2026-12-01).
