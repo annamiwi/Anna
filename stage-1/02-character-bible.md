@@ -1,4 +1,4 @@
-# 02 — Character Bible: Bibi & Friends
+# 02 — Character Bible: Nibbi & Friends
 
 Version 1.0 · Stage 1 · All specs are **[DECISION]** — change them only deliberately and then update every reference sheet.
 
@@ -6,7 +6,7 @@ Version 1.0 · Stage 1 · All specs are **[DECISION]** — change them only deli
 
 ## Ensemble overview
 
-| | Bibi | Bobo | Ducky | Dino |
+| | Nibbi | Bobo | Ducky | Dino |
 |---|---|---|---|---|
 | Species | Baby bunny | Bear cub | Duckling | Baby dinosaur |
 | Age feel | ~4 years | ~5 (oldest) | ~4 | ~2–3 (youngest) |
@@ -14,13 +14,13 @@ Version 1.0 · Stage 1 · All specs are **[DECISION]** — change them only deli
 | Energy (1–5) | 3 | 2 | 5 | 4 |
 | Teaches | Curiosity, feelings | Calm, sharing, counting | Rhythm, movement, fun | Trying again, being brave |
 | Signature color | Cream + blue | Brown + yellow | Yellow + green | Mint + orange |
-| Height (in Bibi body heights, ears excluded) | 1.0 | 1.6 | 0.8 | 0.9 |
+| Height (in Nibbi body heights, ears excluded) | 1.0 | 1.6 | 0.8 | 0.9 |
 
 **Why this ensemble works:** four clear silhouettes (long ears / big round / beak + webbed feet / tail + spikes), four distinct dominant colors, and four energy levels — every song can be "cast" with the right friend. Dino as youngest gives toddlers someone *like them*; Bobo as oldest gives the parent-like calm.
 
 ---
 
-## 1. BIBI — the main character
+## 1. NIBBI — the main character
 
 ### Personality
 - **Core:** curious, warm, gently brave. The friend who notices things ("Look! What's that?").
@@ -68,7 +68,7 @@ happy · laughing · surprised · curious (head tilt) · thinking (paw on chin) 
 ### Visual specification
 | Feature | Spec |
 |---|---|
-| Body | Big, round, soft teddy-bear shape; 1.6× Bibi's height; short thick legs |
+| Body | Big, round, soft teddy-bear shape; 1.6× Nibbi's height; short thick legs |
 | Fur | Warm medium brown `#8B5E3C`, lighter muzzle and belly `#D9B08C` |
 | Eyes | Small-to-medium, round, dark chocolate `#3B2416`, single catchlight, kind half-lidded look in calm moments |
 | Ears | Small, round, on top of head; inner ear `#D9B08C` |
@@ -95,7 +95,7 @@ happy · laughing · surprised · curious (head tilt) · thinking (paw on chin) 
 ### Visual specification
 | Feature | Spec |
 |---|---|
-| Body | Round, soft, teardrop-shaped duckling; 0.8× Bibi's height |
+| Body | Round, soft, teardrop-shaped duckling; 0.8× Nibbi's height |
 | Feathers | Fluffy sunny yellow `#FFD84D` down, slightly lighter belly `#FFE98A`, small tuft of 3 feathers on top of head |
 | Eyes | Large, round, black-brown `#2B1E16`, two catchlights |
 | Beak | Rounded, soft orange `#FFA552`, wide and smiling, **no** teeth |
@@ -121,7 +121,7 @@ happy · laughing · surprised · curious (head tilt) · thinking (paw on chin) 
 ### Visual specification
 | Feature | Spec |
 |---|---|
-| Body | Chubby, upright baby dinosaur, round belly; 0.9× Bibi's height (shorter than Bibi but wider) |
+| Body | Chubby, upright baby dinosaur, round belly; 0.9× Nibbi's height (shorter than Nibbi but wider) |
 | Skin | Smooth, soft mint green `#9FE3C4`, pale cream-mint belly `#E3F7EC` with subtle horizontal belly lines |
 | Spikes | **Orange** `#FFA552`, soft, rounded, triangular, from top of head down to tail tip (5–7 spikes, decreasing size) |
 | Eyes | Big, round, warm brown `#5A3A22`, two catchlights |
@@ -141,16 +141,16 @@ happy · laughing · surprised · curious (head tilt) · thinking (paw on chin) 
 ```
           BOBO (calm, oldest)
          /    hugs & helps    \
-   BIBI ———— best friends ———— DUCKY
+   NIBBI ———— best friends ———— DUCKY
  (heart)    curious + silly     (fun)
          \                    /
           DINO (youngest, learner)
      everybody helps & encourages Dino
 ```
 
-- **Bibi + Ducky** = adventure pair (idea + energy).
+- **Nibbi + Ducky** = adventure pair (idea + energy).
 - **Bobo + Dino** = big-brother/little-brother pair (patience + clumsy enthusiasm).
-- **Bibi + Dino** = feelings pair (Bibi comforts Dino when he's scared).
+- **Nibbi + Dino** = feelings pair (Nibbi comforts Dino when he's scared).
 - **Ducky + Bobo** = comedy pair (loud + slow).
 
 **Episode formula (Musical Stories):** small everyday problem → friends try → one character helps → song → happy resolution → tiny joke at the end (Dino's tail, Bobo's berries, Ducky's splash).
@@ -161,12 +161,12 @@ happy · laughing · surprised · curious (head tilt) · thinking (paw on chin) 
 
 | Character | Voice |
 |---|---|
-| Bibi | Warm, bright, gentle young-female tone, clear diction, smiling |
+| Nibbi | Warm, bright, gentle young-female tone, clear diction, smiling |
 | Bobo | Soft, low, slow, friendly male, "big cozy" |
 | Ducky | Bright, bouncy, slightly higher, playful, quick |
 | Dino | Small, eager, child-like, slightly breathy, enthusiastic |
 
-**[ESTIMATE]** AI music tools give limited control over consistent per-character voices. Practical approach: one consistent **narrator/lead singer** for songs (the "Bibi & Friends voice"), and character voices only for short spoken lines. Details in Stage 2.
+**[ESTIMATE]** AI music tools give limited control over consistent per-character voices. Practical approach: one consistent **narrator/lead singer** for songs (the "Nibbi & Friends voice"), and character voices only for short spoken lines. Details in Stage 2.
 
 ---
 
@@ -175,10 +175,10 @@ happy · laughing · surprised · curious (head tilt) · thinking (paw on chin) 
 | Possible confusion | Our distinction |
 |---|---|
 | Miffy (white bunny) | 3D fluffy fur, brown eyes, blue bow tie, heart marking — Miffy is flat 2D line art with X mouth |
-| Bing (bunny) | Bing is black/dark, wears overalls; Bibi is cream, bow tie only |
+| Bing (bunny) | Bing is black/dark, wears overalls; Nibbi is cream, bow tie only |
 | Peter Rabbit | No blue jacket, no realistic illustration style |
 | Winnie-the-Pooh | Bobo: no red shirt, no honey — yellow scarf + berries |
 | Donald/Daisy Duck | Ducky: duckling, no sailor outfit, green bow tie |
 | Barney | Dino: mint, small, orange spikes — not purple, not adult-sized |
 
-**[ACTION]** Before finalizing the master sheets, run a reverse image search (Google Lens) on your final Bibi design to make sure it doesn't accidentally resemble an existing commercial character.
+**[ACTION]** Before finalizing the master sheets, run a reverse image search (Google Lens) on your final Nibbi design to make sure it doesn't accidentally resemble an existing commercial character.

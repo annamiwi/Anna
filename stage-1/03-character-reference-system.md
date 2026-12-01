@@ -2,7 +2,7 @@
 
 Version 1.0 · Stage 1
 
-Goal: every image and every video clip shows the **same** Bibi, Bobo, Ducky and Dino. AI tools drift; this system is how you fight the drift.
+Goal: every image and every video clip shows the **same** Nibbi, Bobo, Ducky and Dino. AI tools drift; this system is how you fight the drift.
 
 > **[FACT/limits]** No current consumer AI image/video tool guarantees 100 % character consistency. Consistency comes from (1) fixed text "DNA" blocks, (2) approved reference images fed back into every generation, (3) strict QA and rejecting bad shots. Exact tool features (reference-image slots, "elements"/character libraries, seeds) will be verified against official docs in Stage 2.
 
@@ -53,9 +53,9 @@ photorealistic fur, copyrighted characters.
 
 ## 3. Character DNA blocks (copy exactly — never paraphrase)
 
-### BIBI_DNA
+### NIBBI_DNA
 ```
-Bibi, a cream-white fluffy baby bunny with toddler proportions (head as big as
+Nibbi, a cream-white fluffy baby bunny with toddler proportions (head as big as
 body), round chubby pear-shaped body, large round warm brown eyes with two white
 catchlights and short soft eyelashes, long upright rounded ears with soft pink
 inner ears, small rounded pink nose, small "w"-shaped smile with no teeth, faint
@@ -66,7 +66,7 @@ fingers, small fluffy cotton-ball tail.
 
 ### BOBO_DNA
 ```
-Bobo, a big round soft brown bear cub about 1.6 times taller than Bibi, warm
+Bobo, a big round soft brown bear cub about 1.6 times taller than Nibbi, warm
 medium brown fur with lighter tan muzzle and belly, small round ears, small kind
 dark-chocolate eyes, rounded dark brown nose, gentle closed-mouth smile with no
 teeth, wearing a chunky knitted sunny-yellow scarf wrapped once with both ends
@@ -75,7 +75,7 @@ hanging in front, round paws with lighter pads, no claws.
 
 ### DUCKY_DNA
 ```
-Ducky, a small round fluffy sunny-yellow duckling slightly shorter than Bibi,
+Ducky, a small round fluffy sunny-yellow duckling slightly shorter than Nibbi,
 soft downy feathers with lighter yellow belly, a tuft of three little feathers on
 top of her head, large round dark eyes with two catchlights, rounded soft orange
 smiling beak, oversized orange webbed feet, small rounded wings, wearing a small
@@ -84,7 +84,7 @@ green satin bow tie.
 
 ### DINO_DNA
 ```
-Dino, a chubby upright baby dinosaur slightly shorter than Bibi but wider, smooth
+Dino, a chubby upright baby dinosaur slightly shorter than Nibbi but wider, smooth
 soft mint-green skin with a pale cream-mint belly with subtle horizontal lines,
 a row of 5 to 7 soft rounded orange triangular spikes from head to tail tip
 getting smaller toward the tail, big round warm brown eyes with two catchlights,
@@ -100,7 +100,7 @@ Generate in **square (1:1)** or **landscape (16:9)** with a **plain light backgr
 
 ### 4.1 Hero image (step 2)
 ```
-[STYLE] Character design hero portrait of [BIBI_DNA]. Full body, standing,
+[STYLE] Character design hero portrait of [NIBBI_DNA]. Full body, standing,
 facing camera at a slight three-quarter angle, happy friendly expression,
 paws together, plain light grey studio background, soft even studio lighting,
 centered composition. [AVOID]
@@ -109,7 +109,7 @@ Generate many, choose ONE. Selection criteria: cute at thumbnail size, clear sil
 
 ### 4.2 Turnaround sheet (step 3)
 ```
-[STYLE] Character turnaround model sheet of [BIBI_DNA], exactly matching the
+[STYLE] Character turnaround model sheet of [NIBBI_DNA], exactly matching the
 reference image. Four full-body views in one row on a plain light grey background:
 front view, three-quarter view, side profile view, back view. Same scale, same
 neutral standing pose, same lighting, evenly spaced, consistent proportions in
@@ -119,7 +119,7 @@ every view. [AVOID]
 
 ### 4.3 Expression sheet (step 4)
 ```
-[STYLE] Character expression sheet of [BIBI_DNA], exactly matching the reference
+[STYLE] Character expression sheet of [NIBBI_DNA], exactly matching the reference
 image. Head and shoulders, 3x3 grid on plain light grey background, nine
 expressions: happy, laughing, surprised, curious head tilt, thinking with paw on
 chin, sleepy, sad with drooping ears, proud, singing with open mouth. Same
@@ -128,13 +128,13 @@ design, same lighting in every panel. [AVOID]
 
 ### 4.4 Pose / action sheet
 ```
-[STYLE] Character pose sheet of [BIBI_DNA], exactly matching the reference image.
+[STYLE] Character pose sheet of [NIBBI_DNA], exactly matching the reference image.
 Six full-body poses on plain light grey background: waving, hopping with both
 feet, dancing with arms up, sitting, pointing at something, waving goodbye.
 Consistent design and proportions in every pose. [AVOID]
 ```
 Signature actions per character (must be on their pose sheet):
-- Bibi: ear-wiggle (ears tilted), two-footed hop
+- Nibbi: ear-wiggle (ears tilted), two-footed hop
 - Bobo: arms-wide hug, sitting with berries
 - Ducky: splash-spin with wings out, dancing
 - Dino: happy stomp, proud pose with chest out
@@ -143,8 +143,8 @@ Signature actions per character (must be on their pose sheet):
 ```
 [STYLE] Character lineup of four friends standing side by side on a plain light
 grey background, full body, front view, all smiling and waving, showing correct
-relative height. From left to right: [DINO_DNA] [BIBI_DNA] [BOBO_DNA] [DUCKY_DNA].
-Bobo is the tallest, Bibi medium height, Dino slightly shorter than Bibi, Ducky
+relative height. From left to right: [DINO_DNA] [NIBBI_DNA] [BOBO_DNA] [DUCKY_DNA].
+Bobo is the tallest, Nibbi medium height, Dino slightly shorter than Nibbi, Ducky
 the smallest. [AVOID]
 ```
 Attach all four hero images as references if the tool allows multiple references. If the group shot drifts, compose the lineup manually from the single images (cut-outs in Canva/CapCut) — a manual composite is a perfectly valid master reference.
@@ -157,7 +157,7 @@ with rolling soft green hills, a sparkling stream, a giant friendly oak tree wit
 a wooden swing, round pastel flowers, soft morning sunlight, wide shot, 16:9,
 no characters. [AVOID]
 ```
-Variants: Bibi's Burrow (round wooden door in grassy hill, interior with warm lamplight), Splashy Pond, Bobo's Berry Patch, Dino's Sandy Dig, Rainbow Hill. Also do each in **9:16** for Shorts.
+Variants: Nibbi's Burrow (round wooden door in grassy hill, interior with warm lamplight), Splashy Pond, Bobo's Berry Patch, Dino's Sandy Dig, Rainbow Hill. Also do each in **9:16** for Shorts.
 
 ---
 
@@ -180,14 +180,14 @@ Rules:
 ## 6. File system & versioning
 
 ```
-BibiAndFriends/
+NibbiAndFriends/
 ├── 00_brand/            logo, fonts (+license), palette, audio logo
 ├── 01_characters/
 │   ├── bibi/
-│   │   ├── BIBI_hero_v1.0.png          ← THE master reference
-│   │   ├── BIBI_turnaround_v1.0.png
-│   │   ├── BIBI_expressions_v1.0.png
-│   │   ├── BIBI_poses_v1.0.png
+│   │   ├── NIBBI_hero_v1.0.png          ← THE master reference
+│   │   ├── NIBBI_turnaround_v1.0.png
+│   │   ├── NIBBI_expressions_v1.0.png
+│   │   ├── NIBBI_poses_v1.0.png
 │   │   └── _rejected/                  ← keep, don't delete (shows what to avoid)
 │   ├── bobo/  ducky/  dino/
 │   └── GROUP_lineup_v1.0.png
@@ -207,7 +207,7 @@ Naming: `CHAR_type_vMAJOR.MINOR` — a **major** version change (v2.0) means the
 
 ## 7. Consistency QA checklist (check every still before animating)
 
-| # | Check | Bibi | Bobo | Ducky | Dino |
+| # | Check | Nibbi | Bobo | Ducky | Dino |
 |---|---|---|---|---|---|
 | 1 | Correct main color | cream | brown | yellow | mint |
 | 2 | Accessory present & correct color | blue bow tie | yellow scarf | green bow tie | orange spikes |
@@ -225,8 +225,8 @@ Naming: `CHAR_type_vMAJOR.MINOR` — a **major** version change (v2.0) means the
 ## 8. Your next practical steps (Stage 1 execution)
 
 1. **[ACTION]** Do the free trademark search (see Brand Identity §0).
-2. Generate Bibi hero candidates (aim for ~30), pick one. Repeat for the other three.
-3. Build turnaround + expression + pose sheets for **Bibi first**, then the others.
+2. Generate Nibbi hero candidates (aim for ~30), pick one. Repeat for the other three.
+3. Build turnaround + expression + pose sheets for **Nibbi first**, then the others.
 4. Build the group lineup and lock **v1.0**.
 5. Generate Clover Hollow backgrounds — at minimum **Big Oak** and **Rainbow Hill** (needed for the first video).
 6. Reverse-image-search the four hero images for accidental similarity.

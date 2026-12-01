@@ -1,27 +1,24 @@
-# 01 — Brand Identity: Bibi & Friends
+# 01 — Brand Identity: Nibbi & Friends
 
 Version 1.0 · Stage 1
 
 ---
 
-## 0. Critical risk check first: the name "Bibi"
+## 0. Name decision: "Nibbi" (replaces "Bibi")
 
-**[FACT]** "Bibi Blocksberg" and "Bibi & Tina" are long-running, heavily trademarked German children's entertainment brands (audio plays, TV series, films, merchandise), owned by KIDDINX. They are especially strong in the DACH region — and the EU trademark system covers all EU member states.
+**[DECISION]** The main character and brand are renamed **Nibbi** / **Nibbi & Friends** (v1.1). Reason: "Bibi" collides with the heavily trademarked German children's brands "Bibi Blocksberg" and "Bibi & Tina" (KIDDINX) in exactly our classes.
 
-**[ESTIMATE]** The risk of a real conflict is moderate, not certain: your brand is an animal character, English-language, different visual world. But "Bibi & Friends" sits in exactly the same goods/services classes (Class 9 digital media, Class 41 entertainment, Class 28 toys, Class 16 books) and the phrase "Bibi &" mirrors "Bibi & Tina". A trademark owner could object to a registration, and — worse — YouTube can act on trademark complaints.
+**Quick pre-check of "Nibbi" (web search, 1 Dec 2026) — [FACT, but not a legal clearance]:**
+- A US application "NIBBI" (serial 87145732, NIBBI USA Inc.) covered vehicle goods incl. child safety seats for vehicles — reported as **dead**. Source: markinton.com/trademark/nibbi-87145732
+- A live US registration "NIBBI" (Reg. 7825267, Nibbi Bros. Associates) is in **Class 37 (construction)** — unrelated goods/services.
+- "NIBBIMALS" (Nibbimals LLC) has filings for **stuffed toy animals (Class 28)**. Different word, but phonetically close and same toy class → relevant once you do merch. Source: trademarks.justia.com/982/71/nibbimals-98271949.html
+- No children's-entertainment brand "Nibbi" was found in this quick search.
 
-**[ACTION] before producing more than the pilot:**
-1. Search **EUIPO TMview** (tmdn.org/tmview) and **WIPO Global Brand Database** for "BIBI" in classes 9, 16, 25, 28, 41.
-2. Search **USPTO** (tmsearch.uspto.gov) — US is the biggest English-language YouTube market.
-3. Search YouTube for existing "Bibi" kids channels.
-4. If unclear: a one-off trademark-attorney clearance check (often a few hundred €, outside the monthly budget — treat as an investment decision).
+**[ESTIMATE]** Risk for YouTube content (Class 41/9): low. Risk for plush toys (Class 28): low-to-moderate because of "Nibbimals".
 
-**Backup names [DECISION — only if clearance fails]** — keep the character, change the brand wrapper:
-- **Bibi Bun & Friends** (adds distinctiveness)
-- **Bunbun & Friends**
-- **Clover Hollow** (world-based brand; Bibi stays as character name)
+**[ACTION]** Before any trademark filing or merch: search "NIBBI" yourself in **EUIPO TMview**, **WIPO Global Brand Database** and **USPTO** (classes 9, 16, 25, 28, 41) — free. Consider filing an EU trademark (EUIPO online, 1 class from €850 — [FACT as of last known fee schedule; verify]) only once the channel shows traction (see Stage 3 financial model).
 
-> Recommendation: Build Stage 1–2 assets now (they're name-independent), but do **not** buy a domain, print merch or file a trademark until the search is done. Do the search this week; it costs €0.
+**Pronunciation:** "NIB-ee" (like *nibble*, fits a bunny that nibbles clover). Use it consistently in songs.
 
 ---
 
@@ -47,7 +44,7 @@ Version 1.0 · Stage 1
 - **[ESTIMATE]** The market is also flooded with low-effort AI-generated kids content. This creates parent fatigue — and an opening for something that *feels* handmade, calm and consistent.
 
 ### Positioning statement
-> For parents who want screen time they don't feel guilty about, **Bibi & Friends** is the gentle, premium-looking 3D nursery-rhyme world where four recognizable friends sing slower, warmer, more musical songs — unlike hyper-fast, overstimulating channels and generic AI-content farms.
+> For parents who want screen time they don't feel guilty about, **Nibbi & Friends** is the gentle, premium-looking 3D nursery-rhyme world where four recognizable friends sing slower, warmer, more musical songs — unlike hyper-fast, overstimulating channels and generic AI-content farms.
 
 ### The three differentiators
 1. **Calm pacing** — longer shots (3–6 s typical instead of 1–2 s), soft camera moves, no flashing. Parents notice and choose it for wind-down time.
@@ -85,7 +82,7 @@ Version 1.0 · Stage 1
 
 | Recurring location | Use |
 |---|---|
-| **Bibi's Burrow** — round wooden door in a grassy hill, warm lamplight inside | Bedtime songs, home routines, morning songs |
+| **Nibbi's Burrow** — round wooden door in a grassy hill, warm lamplight inside | Bedtime songs, home routines, morning songs |
 | **The Big Oak** — giant oak with a swing and a treehouse | Meeting point, opening/ending scenes |
 | **Splashy Pond** — Ducky's lily-pad pond with a tiny wooden dock | Water songs, bath time, splashing |
 | **Bobo's Berry Patch** — berry bushes and a picnic blanket | Food, counting, sharing songs |
@@ -102,7 +99,7 @@ Visual rule for the world: soft volumetric sunlight, gentle depth-of-field, roun
 
 | Role | Name | HEX | Use |
 |---|---|---|---|
-| Primary | **Bibi Cream** | `#FFF8EE` | Backgrounds, logo base |
+| Primary | **Nibbi Cream** | `#FFF8EE` | Backgrounds, logo base |
 | Primary accent | **Bow-Tie Blue** | `#A7D3F2` | Logo, UI, thumbnails frames |
 | Secondary | **Bunny Pink** | `#F6B8C8` | Hearts, highlights |
 | Character | **Bobo Brown** | `#8B5E3C` | Bobo |
@@ -122,10 +119,10 @@ Rule: never use pure black `#000000` or pure white text-on-image without a soft 
 **[ACTION]** Download fonts only from fonts.google.com and keep the license file in your project folder.
 
 ### 5.3 Logo concept
-- Wordmark **"Bibi"** in large rounded letters (Fredoka Bold, Cocoa `#4A3426` with cream outline), the dot on the "i" replaced by a small **pink heart** (echoes Bibi's chest marking).
+- Wordmark **"Nibbi"** in large rounded letters (Fredoka Bold, Cocoa `#4A3426` with cream outline), the dot on the "i" replaced by a small **pink heart** (echoes Nibbi's chest marking).
 - Below, smaller: **"& Friends"** in Bow-Tie Blue.
-- Optional icon: Bibi's head with ears forming a soft "V" shape — usable as YouTube avatar and watermark.
-- **YouTube avatar:** Bibi face close-up, smiling, on Bow-Tie Blue circle. Must be readable at 48×48 px → face only, no text.
+- Optional icon: Nibbi's head with ears forming a soft "V" shape — usable as YouTube avatar and watermark.
+- **YouTube avatar:** Nibbi face close-up, smiling, on Bow-Tie Blue circle. Must be readable at 48×48 px → face only, no text.
 
 ### 5.4 Camera & animation style guide
 - Eye-level or slightly low camera (child's perspective).
@@ -153,7 +150,7 @@ Rule: never use pure black `#000000` or pure white text-on-image without a soft 
 | Pillar | Share | Examples |
 |---|---|---|
 | **1. Learning Songs** (original) | 40 % | Colors, numbers, shapes, animals, opposites, weather |
-| **2. Classic Rhymes, Bibi-style** (public domain, original arrangement + original animation) | 30 % | Twinkle Twinkle, Old MacDonald, Row Row Row Your Boat, Five Little Ducks |
+| **2. Classic Rhymes, Nibbi-style** (public domain, original arrangement + original animation) | 30 % | Twinkle Twinkle, Old MacDonald, Row Row Row Your Boat, Five Little Ducks |
 | **3. Routine & Feelings Songs** | 20 % | Brush teeth, bath time, bedtime, sharing, "I feel sad", trying again |
 | **4. Musical Stories** | 10 % | 3–5 min mini-episodes with a song in the middle (long-form glue) |
 
