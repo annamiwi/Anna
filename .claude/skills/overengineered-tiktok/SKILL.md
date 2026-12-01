@@ -14,6 +14,8 @@ animation, subtitles, sound). The engine and episode API are in `references/engi
 **Always in English.** The user writes German – answer them in German, but every video (script, voice,
 subtitles, on-screen text) is English.
 
+See also `references/production-brief.md` (master brief: deliverable order, storyboard table, AI-video prompts, QA). Follow it for every new video.
+
 ## Originality rules (do not copy the reference creator)
 The style is similar on purpose; the identity is ours:
 * Character **Gizmo** (never the reference's blue-polo mannequin): wooden-doll build, orange hoodie with
